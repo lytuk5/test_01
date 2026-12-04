@@ -1,0 +1,122 @@
+@import "tailwindcss";
+
+@theme {
+  --color-ink: #141c31;
+  --color-paper: #f6f4ef;
+  --color-line: #dedfe4;
+  --color-muted: #586071;
+  --color-gold: #ffc34b;
+  --color-danger: #9d2822;
+}
+
+@layer base {
+  body { @apply min-w-[280px] bg-paper text-ink; }
+  button:not(:disabled), select { @apply cursor-pointer; }
+  :focus-visible { @apply outline-2 outline-offset-4 outline-blue-600; }
+  [hidden] { display: none !important; }
+}
+
+@layer components {
+  .store-shell, .admin-width { @apply mx-auto w-[calc(100%-1.5rem)] max-w-6xl sm:w-[calc(100%-2.5rem)]; }
+  .store-nav, .store-nav nav, .store-toolbar, .cart-summary, .product-actions,
+  .admin-header-content, .admin-heading, .admin-toolbar, .admin-dialog-heading {
+    @apply flex items-center justify-between gap-3;
+  }
+  .store-toolbar, .cart-summary, .product-actions, .admin-heading, .admin-toolbar { @apply flex-wrap; }
+
+  .store-header { @apply border-b border-line bg-white; }
+  .store-nav, .admin-header-content { @apply min-h-16; }
+  .store-nav nav > a, .admin-store-link { @apply text-sm hover:underline; }
+  .store-brand { @apply text-xl font-extrabold tracking-tight; }
+  .store-brand span, .product-brand { @apply text-amber-800; }
+  .button, .admin-button, .admin-close, .cart-table button {
+    @apply inline-flex items-center justify-center gap-2 rounded-lg border border-line bg-white px-3 py-2 text-sm font-bold hover:brightness-95 disabled:cursor-default disabled:opacity-50;
+  }
+  .button { @apply border-ink bg-ink text-white; }
+  .store-hero { @apply mt-4 rounded-2xl bg-linear-to-br from-ink to-[#233457] p-8 text-white sm:mt-8 sm:p-16; }
+  .store-hero h1 { @apply text-[clamp(2rem,6.5vw,4.5rem)] leading-none font-bold tracking-tight; }
+  .store-hero p { @apply my-5 text-slate-200; }
+  .store-hero .button, .admin-primary { @apply border-gold bg-gold text-ink; }
+  .cart-trigger span { @apply min-w-5 rounded-full bg-gold px-1 text-center text-ink; }
+  .store-hero { @apply mt-4 rounded-3xl bg-linear-to-br from-ink to-blue-950 p-[clamp(2rem,6vw,4.5rem)] text-white sm:mt-8; }
+  .store-hero h1 { @apply text-[clamp(2rem,6.5vw,4.5rem)] leading-none font-extrabold tracking-tight; }
+  .store-hero p { @apply mt-4 mb-6 text-slate-200; }
+  .store-catalog { @apply mt-10 mb-16 scroll-mt-4; }
+  .store-toolbar h2, .admin-heading h1 { @apply text-2xl font-bold tracking-tight sm:text-3xl; }
+  .store-toolbar label { @apply flex items-center gap-2 text-sm font-semibold; }
+  .store-toolbar select, .admin-page :is(input, select, textarea) { @apply rounded-lg border border-line bg-white px-3 py-2 font-normal; }
+  #catalog-status:empty, #checkout-status:empty { @apply hidden; }
+  #catalog-status, #checkout-status { @apply mt-3 text-sm text-muted; }
+
+  .product-grid { @apply mt-5 grid grid-cols-[repeat(auto-fit,minmax(min(100%,17rem),1fr))] gap-5; }
+  .product-card { @apply grid min-w-0 grid-rows-[auto_1fr] overflow-hidden rounded-2xl border border-line bg-white shadow-sm; }
+  .product-image { @apply grid min-h-52 place-items-center bg-slate-100 p-5 text-muted; }
+  .product-image img { @apply h-44 w-full object-contain; }
+  .product-info { @apply flex flex-col p-5 wrap-anywhere; }
+  .product-info h3 { @apply mt-1 mb-2 text-lg font-bold; }
+  .product-brand { @apply text-xs font-bold tracking-wide uppercase; }
+  .product-description, .product-specs { @apply text-sm text-muted; }
+  .product-specs { @apply mt-3 mb-4 grid grid-cols-[auto_1fr] gap-x-2 gap-y-1; }
+  .product-specs dt { @apply font-semibold; }
+  .product-actions { @apply mt-auto border-t border-line pt-3; }
+  .product-price { @apply text-lg; }
+  .store-footer { @apply border-t border-line py-5 text-muted; }
+
+  .cart-dialog, .admin-dialog { @apply m-auto max-h-[calc(100%-2rem)] w-[calc(100%-2rem)] rounded-2xl border border-line bg-white text-ink backdrop:bg-ink/60; }
+  .cart-dialog { @apply max-w-3xl; }
+  .cart-table-wrap { @apply my-4 overflow-x-auto; }
+  .cart-table { @apply w-full text-left; }
+  .cart-table :is(th, td) { @apply border-b border-line p-2; }
+  .cart-table button { @apply min-w-8 px-2 py-1; }
+  .cart-quantity { @apply flex items-center gap-2; }
+  #cart-empty { @apply my-4 text-muted; }
+  .cart-content, .admin-dialog { @apply p-4 sm:p-6; }
+  .cart-table-wrap { @apply my-4 overflow-x-auto; }
+  .cart-table, .admin-table { @apply w-full border-collapse text-left; }
+  .cart-table :is(th, td) { @apply border-b border-line p-2; }
+  .cart-table button { @apply min-w-7 px-1.5 py-1; }
+  .cart-quantity { @apply flex items-center gap-2; }
+  .cart-summary { @apply mt-4; }
+  .visually-hidden { @apply sr-only; }
+
+  .admin-header { @apply bg-ink text-white; }
+  .admin-brand { @apply flex items-center gap-2 text-lg font-extrabold; }
+  .admin-brand span { @apply rounded-full bg-white/10 px-2 py-1 text-xs text-gold; }
+  .admin-main { @apply py-8 sm:py-12; }
+  .admin-heading, .admin-dialog-heading { @apply mb-4; }
+  .admin-panel { @apply overflow-hidden rounded-2xl border border-line bg-white; }
+  .admin-toolbar, .admin-list-notice { @apply p-4 sm:px-5; }
+  .admin-toolbar h2, .admin-dialog h2 { @apply text-lg font-bold; }
+  .admin-search, .admin-fields label { @apply grid min-w-0 gap-1 text-sm font-semibold; }
+  .admin-search, .admin-page :is(input, select, textarea) { @apply w-full; }
+  .admin-search { @apply max-w-64; }
+  .admin-muted, .admin-list-notice { @apply text-sm text-muted; }
+  .admin-table :is(th, td) { @apply border-t border-line px-5 py-3; }
+  .admin-table thead { @apply bg-paper text-sm text-muted; }
+  .admin-product { @apply flex items-center gap-3 wrap-anywhere; }
+  .admin-thumbnail { @apply h-12 w-12 shrink-0 rounded-lg bg-paper; }
+  .admin-thumbnail img { @apply size-full object-contain; }
+  .admin-brand-tag { @apply inline-block rounded-full bg-paper px-2 py-1 text-xs; }
+  .admin-price { @apply whitespace-nowrap tabular-nums; }
+  .admin-row-actions, .admin-dialog-actions { @apply flex flex-wrap gap-2; }
+  .admin-close { @apply px-2 py-0 text-xl; }
+  .admin-delete-link, .admin-error { @apply text-danger; }
+  .admin-danger { @apply border-danger bg-danger text-white; }
+  .admin-retry { @apply mx-4 mb-4; }
+  .admin-notice { @apply mb-4 rounded-lg bg-green-100 px-3 py-2 text-green-900; }
+  .admin-dialog { @apply max-w-xl; }
+  .admin-delete-dialog { @apply max-w-md; }
+  .admin-fields { @apply grid gap-3 sm:grid-cols-2; }
+  .admin-field-wide { @apply col-span-full; }
+  .admin-dialog-actions { @apply mt-4 justify-end; }
+  .admin-error { @apply mt-3; }
+
+  @media (width < 41rem) {
+    .admin-table, .admin-table :is(th, td) { @apply block; }
+    .admin-table thead { @apply sr-only; }
+    .admin-table tbody tr { @apply grid grid-cols-2 gap-2 border-t border-line p-4; }
+    .admin-table :is(th, td) { @apply border-0 p-0; }
+    .admin-table :is(th, td:last-child) { @apply col-span-full; }
+    .admin-table td[data-label]::before { content: attr(data-label); @apply block text-xs text-muted; }
+  }
+}

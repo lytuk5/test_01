@@ -1,0 +1,68 @@
+[
+  {
+    "id": "1",
+    "name": "iPhone 16 Pro",
+    "price": 25990000,
+    "screen": "6,3 inch Super Retina XDR",
+    "backCamera": "48 MP + 48 MP + 12 MP",
+    "frontCamera": "12 MP",
+    "img": "/images/iphone-16-pro.webp",
+    "desc": "Khung titan, chip A18 Pro và hệ thống camera Pro.",
+    "type": "iphone"
+  },
+  {
+    "id": "2",
+    "name": "iPhone 16",
+    "price": 19990000,
+    "screen": "6,1 inch Super Retina XDR",
+    "backCamera": "48 MP + 12 MP",
+    "frontCamera": "12 MP",
+    "img": "/images/iphone-16.webp",
+    "desc": "Chip A18 và nút Điều Khiển Camera cho thao tác nhanh.",
+    "type": "iphone"
+  },
+  {
+    "id": "3",
+    "name": "iPhone 15",
+    "price": 15990000,
+    "screen": "6,1 inch Super Retina XDR",
+    "backCamera": "48 MP + 12 MP",
+    "frontCamera": "12 MP",
+    "img": "/images/iphone-15.webp",
+    "desc": "Dynamic Island, camera chính 48 MP và cổng USB-C.",
+    "type": "iphone"
+  },
+  {
+    "id": "4",
+    "name": "Samsung Galaxy S25 Ultra",
+    "price": 29990000,
+    "screen": "6,9 inch Dynamic AMOLED 2X",
+    "backCamera": "200 MP + 50 MP + 50 MP + 10 MP",
+    "frontCamera": "12 MP",
+    "img": "/images/samsung-s25-ultra.webp",
+    "desc": "Khung titan, bút S Pen tích hợp và camera chính 200 MP.",
+    "type": "samsung"
+  },
+  {
+    "id": "5",
+    "name": "Samsung Galaxy S25",
+    "price": 20990000,
+    "screen": "6,2 inch Dynamic AMOLED 2X",
+    "backCamera": "50 MP + 12 MP + 10 MP",
+    "frontCamera": "12 MP",
+    "img": "/images/samsung-s25.webp",
+    "desc": "Thiết kế nhỏ gọn với màn hình AMOLED 120 Hz và Galaxy AI.",
+    "type": "samsung"
+  },
+  {
+    "id": "6",
+    "name": "Samsung Galaxy A56 5G",
+    "price": 9990000,
+    "screen": "6,7 inch Super AMOLED",
+    "backCamera": "50 MP + 12 MP + 5 MP",
+    "frontCamera": "12 MP",
+    "img": "/images/samsung-a56.webp",
+    "desc": "Màn hình 120 Hz, kết nối 5G và pin 5.000 mAh.",
+    "type": "samsung"
+  }
+]

@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Khám phá điện thoại Samsung và iPhone tại cửa hàng." />
+    <title>Nova Mobile | Cửa hàng điện thoại</title>
+    <link rel="icon" href="/favicon.ico">
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body class="storefront">
+    <header class="store-header">
+      <div class="store-shell store-nav">
+        <a class="store-brand" href="./index.html">Nova<span> Mobile</span></a>
+        <nav aria-label="Điều hướng chính">
+          <a href="./admin.html">Quản trị</a>
+          <button type="button" id="open-cart" class="button cart-trigger">
+            Giỏ hàng <span id="cart-count">0</span>
+          </button>
+        </nav>
+      </div>
+    </header>
+
+    <main class="store-shell">
+      <section class="store-hero" aria-labelledby="hero-title">
+        <div>
+          <h1 id="hero-title">Tìm chiếc điện thoại<br />hợp với bạn.</h1>
+          <p>Khám phá điện thoại iPhone và Samsung tại Nova Mobile.</p>
+          <a class="button" href="#products">Xem sản phẩm</a>
+        </div>
+      </section>
+
+      <section id="products" class="store-catalog" aria-labelledby="catalog-title">
+        <div class="store-toolbar">
+          <h2 id="catalog-title">Điện thoại</h2>
+          <label for="product-filter">
+            Thương hiệu
+            <select id="product-filter">
+              <option value="">Tất cả</option>
+              <option value="samsung">Samsung</option>
+              <option value="iphone">iPhone</option>
+            </select>
+          </label>
+        </div>
+        <p id="catalog-status" role="status"></p>
+        <button id="retry-products" type="button" class="button" hidden>Thử lại</button>
+        <div id="product-list" class="product-grid"></div>
+      </section>
+    </main>
+
+    <footer class="store-footer"><div class="store-shell">Nova Mobile</div></footer>
+
+    <dialog id="cart-dialog" class="cart-dialog" aria-labelledby="cart-title">
+      <div class="cart-content">
+        <div class="store-toolbar">
+          <h2 id="cart-title">Giỏ hàng</h2>
+          <form method="dialog">
+            <button type="submit" class="button" aria-label="Đóng giỏ hàng">Đóng</button>
+          </form>
+        </div>
+        <p id="cart-empty">Giỏ hàng của bạn đang trống.</p>
+        <div id="cart-table-wrap" class="cart-table-wrap" hidden>
+          <table class="cart-table">
+            <thead>
+              <tr><th scope="col">Sản phẩm</th><th scope="col">Số lượng</th><th scope="col">Thành tiền</th><th scope="col">Thao tác</th></tr>
+            </thead>
+            <tbody id="cart-items"></tbody>
+          </table>
+        </div>
+        <div class="cart-summary">
+          <p>Tổng tiền <strong id="cart-total"></strong></p>
+          <button id="checkout" type="button" class="button">Thanh toán</button>
+        </div>
+        <p id="checkout-status" role="status"></p>
+      </div>
+    </dialog>
+    <p class="sr-only" id="cart-announcement" role="status"></p>
+
+    <template id="product-template">
+      <article class="product-card">
+        <div class="product-image"><img loading="lazy" alt="" /></div>
+        <div class="product-info">
+          <p class="product-brand"></p>
+          <h3></h3>
+          <p class="product-description"></p>
+          <dl class="product-specs"></dl>
+          <div class="product-actions">
+            <strong class="product-price"></strong>
+            <button type="button" class="button">Thêm vào giỏ</button>
+          </div>
+        </div>
+      </article>
+    </template>
+
+    <script type="module" src="./storefront.js"></script>
+  </body>
+</html>

@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Quản lý sản phẩm | Nova Mobile</title>
+    <link rel="icon" href="/favicon.ico">
+    <link rel="stylesheet" href="/styles.css">
+  </head>
+  <body class="admin-page">
+    <header class="admin-header">
+      <div class="admin-width admin-header-content">
+        <a class="admin-brand" href="./admin.html">Nova Mobile <span>Quản trị</span></a>
+        <a class="admin-store-link" href="./index.html">Cửa hàng <span aria-hidden="true">↗</span></a>
+      </div>
+    </header>
+    <main class="admin-width admin-main">
+      <div class="admin-heading">
+        <h1>Quản lý sản phẩm</h1>
+        <button class="admin-button admin-primary" id="add-product" type="button">+ Thêm sản phẩm</button>
+      </div>
+      <p id="admin-notice" class="admin-notice" role="status" hidden></p>
+      <section class="admin-panel" aria-labelledby="list-heading">
+        <div class="admin-toolbar">
+          <div>
+            <h2 id="list-heading">Danh sách điện thoại</h2>
+            <p id="product-count" class="admin-muted"></p>
+          </div>
+          <label class="admin-search">
+            <span>Tìm theo tên</span>
+            <input id="search-product" type="search" placeholder="Nhập tên sản phẩm">
+          </label>
+        </div>
+        <p id="list-notice" class="admin-list-notice" role="status"></p>
+        <button id="retry-products" class="admin-button admin-retry" type="button" hidden>Tải lại danh sách</button>
+        <table id="product-table" class="admin-table" hidden>
+          <thead>
+            <tr>
+              <th scope="col">Sản phẩm</th>
+              <th scope="col">Hãng</th>
+              <th scope="col">Giá bán</th>
+              <th scope="col">Thao tác</th>
+            </tr>
+          </thead>
+          <tbody id="product-rows"></tbody>
+        </table>
+      </section>
+    </main>
+    <dialog id="product-dialog" class="admin-dialog" aria-labelledby="form-heading">
+      <form id="product-form">
+        <div class="admin-dialog-heading">
+          <h2 id="form-heading"></h2>
+          <button class="admin-close" type="button" data-close aria-label="Đóng">×</button>
+        </div>
+        <div class="admin-fields">
+          <label>Tên sản phẩm <input name="name" required maxlength="120"></label>
+          <label>Hãng
+            <select name="type" required>
+              <option value="">Chọn hãng</option>
+              <option value="samsung">Samsung</option>
+              <option value="iphone">iPhone</option>
+            </select>
+          </label>
+          <label>Giá bán (₫) <input name="price" type="number" inputmode="numeric" required min="1" max="999999999999" step="1"></label>
+          <label>Màn hình <input name="screen" required maxlength="120"></label>
+          <label>Camera sau <input name="backCamera" required maxlength="120"></label>
+          <label>Camera trước <input name="frontCamera" required maxlength="120"></label>
+          <label class="admin-field-wide">Đường dẫn ảnh <input name="img" required maxlength="2048" placeholder="https://example.com/phone.jpg hoặc /images/phone.jpg"></label>
+          <label class="admin-field-wide">Mô tả <textarea name="desc" required maxlength="1000" rows="3"></textarea></label>
+        </div>
+        <p id="form-error" class="admin-error" role="alert" hidden></p>
+        <div class="admin-dialog-actions">
+          <button class="admin-button" type="button" data-close>Hủy</button>
+          <button class="admin-button admin-primary" type="submit" id="save-product">Lưu sản phẩm</button>
+        </div>
+      </form>
+    </dialog>
+    <dialog id="delete-dialog" class="admin-dialog admin-delete-dialog" aria-labelledby="delete-heading">
+      <form id="delete-form">
+        <div class="admin-dialog-heading">
+          <h2 id="delete-heading">Xóa sản phẩm?</h2>
+          <button class="admin-close" type="button" data-close aria-label="Đóng">×</button>
+        </div>
+        <p id="delete-description"></p>
+        <p id="delete-error" class="admin-error" role="alert" hidden></p>
+        <div class="admin-dialog-actions">
+          <button class="admin-button" type="button" data-close autofocus>Hủy</button>
+          <button class="admin-button admin-danger" type="submit" id="confirm-delete">Xóa sản phẩm</button>
+        </div>
+      </form>
+    </dialog>
+    <script type="module" src="./admin.js"></script>
+  </body>
+</html>
