@@ -10,6 +10,7 @@ const filter = document.querySelector('#product-filter');
 const cartDialog = document.querySelector('#cart-dialog');
 const cartItems = document.querySelector('#cart-items');
 const checkout = document.querySelector('#checkout');
+const checkoutAvailability = document.querySelector('#checkout-availability');
 const checkoutStatus = document.querySelector('#checkout-status');
 const announcement = document.querySelector('#cart-announcement');
 
@@ -22,6 +23,7 @@ class CartItem {
 
 let products = [];
 let cart = readCart();
+let catalogReady = false;
 
 function readCart() {
   try {
@@ -115,11 +117,14 @@ function renderProducts() {
 }
 
 async function loadProducts() {
+  catalogReady = false;
+  updateCheckoutAvailability();
   retryProducts.hidden = true;
   filter.disabled = true;
   catalogStatus.textContent = 'Đang tải sản phẩm…';
   try {
     products = await productApi.list();
+    catalogReady = true;
     if (cart.length) {
       const productsById = new Map(products.map(product => [product.id, product]));
       const previousCount = cart.length;
@@ -138,9 +143,12 @@ async function loadProducts() {
         storageMessage,
       ].filter(Boolean).join(' ');
     }
+    updateCheckoutAvailability();
     filter.disabled = false;
     renderProducts();
   } catch (error) {
+    catalogReady = false;
+    updateCheckoutAvailability();
     catalogStatus.textContent = error.message || 'Không tải được danh sách sản phẩm.';
     retryProducts.hidden = false;
   }
@@ -155,11 +163,16 @@ function cartButton(action, text, productName) {
   return button;
 }
 
+function updateCheckoutAvailability() {
+  checkout.disabled = !catalogReady || cart.length === 0;
+  checkoutAvailability.hidden = catalogReady || cart.length === 0;
+}
+
 function renderCart(focus) {
   document.querySelector('#cart-count').textContent = cartCount();
   document.querySelector('#cart-empty').hidden = cart.length > 0;
   document.querySelector('#cart-table-wrap').hidden = cart.length === 0;
-  checkout.disabled = cart.length === 0;
+  updateCheckoutAvailability();
   let total = 0;
   let focusButton;
   cartItems.replaceChildren();
@@ -216,6 +229,7 @@ cartItems.addEventListener('click', (event) => {
 });
 
 checkout.addEventListener('click', () => {
+  if (checkout.disabled) return;
   cart = [];
   const storageMessage = updateCart();
   checkoutStatus.textContent = ['Đã hoàn tất thanh toán.', storageMessage].filter(Boolean).join(' ');

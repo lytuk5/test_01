@@ -48,7 +48,7 @@ $table-breakpoint: 41rem;
   .store-toolbar label { @apply flex items-center gap-2 text-sm font-semibold; }
   .store-toolbar select, .admin-page :is(input, select, textarea) { @apply rounded-lg border border-line bg-white px-3 py-2 font-normal; }
   #catalog-status:empty, #checkout-status:empty { @apply hidden; }
-  #catalog-status, #checkout-status { @apply mt-3 text-sm text-muted; }
+  #catalog-status, #checkout-status, #checkout-availability { @apply mt-3 text-sm text-muted; }
 
   .product-grid { @apply mt-5 grid grid-cols-[repeat(auto-fit,minmax(min(100%,17rem),1fr))] gap-5; }
   .product-card { @apply grid min-w-0 grid-rows-[auto_1fr] overflow-hidden rounded-2xl border border-line bg-white shadow-sm; }

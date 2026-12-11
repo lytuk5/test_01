@@ -7,9 +7,6 @@
     <title>Nova Mobile | Cửa hàng điện thoại</title>
     <link rel="icon" href="./favicon.ico">
     <link rel="stylesheet" href="./styles.css" />
-    <script type="importmap">
-      { "imports": { "axios": "https://cdn.jsdelivr.net/npm/axios@1.22.0/dist/esm/axios.min.js" } }
-    </script>
   </head>
   <body class="storefront">
     <header class="store-header">
@@ -72,8 +69,9 @@
         </div>
         <div class="cart-summary">
           <p>Tổng tiền <strong id="cart-total"></strong></p>
-          <button id="checkout" type="button" class="button">Thanh toán</button>
+          <button id="checkout" type="button" class="button" disabled>Thanh toán</button>
         </div>
+        <p id="checkout-availability" role="status" hidden>Cần tải lại danh mục trước khi thanh toán.</p>
         <p id="checkout-status" role="status"></p>
       </div>
     </dialog>

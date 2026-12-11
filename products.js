@@ -1,4 +1,4 @@
-import axios from 'axios';
+import axios from './vendor/axios.min.js';
 import { Products, isValidProduct, parseProductImage, productPayload } from './api/product-model.js';
 import './products-config.js';
 
