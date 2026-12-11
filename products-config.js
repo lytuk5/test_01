@@ -1,1 +1,1 @@
-globalThis.PRODUCTS_API_URL = 'https://6afc40c4892984c4494b35f7.mockapi.io/api/Product';
+globalThis.PRODUCTS_API_URL = 'https://6b1b690c11ecea21e8b7024a.mockapi.io/api/v1/Product';
