@@ -5,7 +5,16 @@ import localProducts from './api/local-products.js';
 
 export default defineConfig({
   base: './',
-  plugins: [localProducts()],
+  plugins: [
+    {
+      name: 'use-scss-with-vite',
+      transformIndexHtml: {
+        order: 'pre',
+        handler: (html) => html.replace('href="./styles.css"', 'href="./styles.scss"'),
+      },
+    },
+    localProducts(),
+  ],
   css: { postcss: { plugins: [tailwindcss()] } },
   build: {
     rollupOptions: {

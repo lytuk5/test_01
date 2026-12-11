@@ -12,7 +12,7 @@ export function productImageUrl(value) {
   const image = parseProductImage(value, document.baseURI);
   if (!image) return null;
   if (!value.startsWith('/images/')) return image.href;
-  const base = new URL(import.meta.env?.BASE_URL ?? './', document.baseURI);
+  const base = new URL(import.meta.env?.BASE_URL ?? './public/', document.baseURI);
   return new URL(value.slice(1), base).href;
 }
 async function request(method, id, data) {

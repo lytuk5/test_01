@@ -6,6 +6,7 @@
   "scripts": {
     "dev": "vite",
     "build": "vite build",
+    "styles": "node scripts/update-styles.js",
     "preview": "vite preview"
   },
   "devDependencies": {
