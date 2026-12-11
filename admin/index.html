@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Trang quản trị - Quản lý sản phẩm</title>
+  <link rel="stylesheet" href="./css/style.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="container topbar__inner">
+      <h1 class="topbar__title">📱 Quản trị sản phẩm</h1>
+      <span class="topbar__sub">Capstone JS – Phần 2</span>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- Thanh công cụ: thêm, tìm kiếm, sắp xếp -->
+    <section class="toolbar">
+      <button id="btnAdd" class="btn btn--primary" type="button">+ Thêm sản phẩm</button>
+
+      <div class="toolbar__field">
+        <input id="searchInput" class="input" type="search" placeholder="Tìm sản phẩm theo tên..." autocomplete="off" />
+      </div>
+
+      <div class="toolbar__field toolbar__field--sort">
+        <select id="sortSelect" class="input">
+          <option value="">Sắp xếp theo giá</option>
+          <option value="desc">Giá: Từ lớn đến bé</option>
+          <option value="asc">Giá: Từ bé đến lớn</option>
+        </select>
+      </div>
+    </section>
+
+    <p id="resultInfo" class="result-info"></p>
+
+    <!-- Bảng sản phẩm -->
+    <section class="table-wrap">
+      <table class="table">
+        <thead>
+          <tr>
+            <th>ID</th>
+            <th>Hình</th>
+            <th>Tên</th>
+            <th>Giá</th>
+            <th>Màn hình</th>
+            <th>Camera sau</th>
+            <th>Camera trước</th>
+            <th>Loại</th>
+            <th>Mô tả</th>
+            <th>Thao tác</th>
+          </tr>
+        </thead>
+        <tbody id="tblProducts"></tbody>
+      </table>
+      <div id="emptyState" class="empty hidden">Không có sản phẩm nào.</div>
+      <div id="loading" class="loading hidden"><span class="spinner"></span> Đang tải...</div>
+    </section>
+  </main>
+
+  <!-- Modal thêm / cập nhật -->
+  <div id="modal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal__backdrop" data-close></div>
+    <div class="modal__box">
+      <div class="modal__header">
+        <h2 id="modalTitle" class="modal__title">Thêm sản phẩm</h2>
+        <button class="modal__close" type="button" data-close aria-label="Đóng">&times;</button>
+      </div>
+
+      <form id="productForm" novalidate>
+        <div class="form-grid">
+          <div class="form-group form-group--full">
+            <label for="name">Tên sản phẩm</label>
+            <input id="name" class="input" type="text" placeholder="VD: iPhone 13 Pro Max" />
+            <small class="error" id="err-name"></small>
+          </div>
+
+          <div class="form-group">
+            <label for="price">Giá ($)</label>
+            <input id="price" class="input" type="text" inputmode="decimal" placeholder="VD: 1000" />
+            <small class="error" id="err-price"></small>
+          </div>
+
+          <div class="form-group">
+            <label for="type">Loại sản phẩm</label>
+            <select id="type" class="input">
+              <option value="">-- Chọn loại --</option>
+              <option value="samsung">Samsung</option>
+              <option value="iphone">iPhone</option>
+            </select>
+            <small class="error" id="err-type"></small>
+          </div>
+
+          <div class="form-group">
+            <label for="screen">Màn hình</label>
+            <input id="screen" class="input" type="text" placeholder="VD: OLED 6.7 inch" />
+            <small class="error" id="err-screen"></small>
+          </div>
+
+          <div class="form-group">
+            <label for="img">Link hình ảnh</label>
+            <input id="img" class="input" type="text" placeholder="https://..." />
+            <small class="error" id="err-img"></small>
+          </div>
+
+          <div class="form-group">
+            <label for="blackCamera">Camera sau</label>
+            <input id="blackCamera" class="input" type="text" placeholder="VD: 12MP + 12MP + 12MP" />
+            <small class="error" id="err-blackCamera"></small>
+          </div>
+
+          <div class="form-group">
+            <label for="frontCamera">Camera trước</label>
+            <input id="frontCamera" class="input" type="text" placeholder="VD: 12MP" />
+            <small class="error" id="err-frontCamera"></small>
+          </div>
+
+          <div class="form-group form-group--full">
+            <label for="desc">Mô tả</label>
+            <textarea id="desc" class="input" rows="3" placeholder="Mô tả sản phẩm (10 - 500 ký tự)"></textarea>
+            <small class="error" id="err-desc"></small>
+          </div>
+        </div>
+
+        <div class="modal__footer">
+          <button type="button" class="btn btn--ghost" data-close>Hủy</button>
+          <button type="submit" id="btnSubmit" class="btn btn--primary">Thêm</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Modal xác nhận xóa -->
+  <div id="confirmModal" class="modal hidden" role="alertdialog" aria-modal="true">
+    <div class="modal__backdrop" data-close-confirm></div>
+    <div class="modal__box modal__box--sm">
+      <h2 class="modal__title">Xác nhận xóa</h2>
+      <p id="confirmText" class="confirm-text"></p>
+      <div class="modal__footer">
+        <button type="button" class="btn btn--ghost" data-close-confirm>Hủy</button>
+        <button type="button" id="btnConfirmDelete" class="btn btn--danger">Xóa</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast hidden"></div>
+
+  <script src="https://cdn.jsdelivr.net/npm/axios@1.7.9/dist/axios.min.js"></script>
+  <script src="./js/models/Product.js"></script>
+  <script src="./js/services/ProductService.js"></script>
+  <script src="./js/utils/Validator.js"></script>
+  <script src="./js/utils/helpers.js"></script>
+  <script src="./js/main.js"></script>
+</body>
+</html>

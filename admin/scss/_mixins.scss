@@ -1,0 +1,12 @@
+@use "variables" as *;
+
+@mixin respond($bp) {
+  @media (max-width: $bp) { @content; }
+}
+
+@mixin flex($justify: flex-start, $align: center, $gap: 0) {
+  display: flex;
+  justify-content: $justify;
+  align-items: $align;
+  gap: $gap;
+}
