@@ -3,6 +3,8 @@ import { Products, isValidProduct, parseProductImage, productPayload } from './a
 import './products-config.js';
 
 export { Products };
+export const brandNames = { samsung: 'Samsung', iphone: 'iPhone' };
+export const currency = new Intl.NumberFormat('vi-VN', { style: 'currency', currency: 'VND' });
 
 const endpoint = (import.meta.env?.VITE_PRODUCTS_API_URL?.trim() || globalThis.PRODUCTS_API_URL ||
   (import.meta.env?.DEV ? '/api/products' : ''))

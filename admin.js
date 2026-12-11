@@ -1,4 +1,4 @@
-import { productApi, productImageUrl } from './products.js';
+import { brandNames, currency, productApi, productImageUrl } from './products.js';
 
 const addButton = document.querySelector('#add-product');
 const notice = document.querySelector('#admin-notice');
@@ -13,14 +13,9 @@ const productDialog = document.querySelector('#product-dialog');
 const productForm = document.querySelector('#product-form');
 const formHeading = document.querySelector('#form-heading');
 const formError = document.querySelector('#form-error');
-const saveButton = document.querySelector('#save-product');
 const deleteDialog = document.querySelector('#delete-dialog');
 const deleteForm = document.querySelector('#delete-form');
 const deleteDescription = document.querySelector('#delete-description');
-const deleteError = document.querySelector('#delete-error');
-const deleteButton = document.querySelector('#confirm-delete');
-const currency = new Intl.NumberFormat('vi-VN', { style: 'currency', currency: 'VND' });
-const brandNames = { samsung: 'Samsung', iphone: 'iPhone' };
 
 let products = [];
 let editingProduct;
@@ -74,8 +69,10 @@ function productRow(product) {
 function renderProducts() {
   const query = search.value.trim().toLocaleLowerCase('vi');
   const visible = products.filter(({ name }) => name.toLocaleLowerCase('vi').includes(query));
-  if (sort.value === 'asc') visible.sort((a, b) => a.price - b.price);
-  if (sort.value === 'desc') visible.sort((a, b) => b.price - a.price);
+  if (sort.value) {
+    const direction = sort.value === 'asc' ? 1 : -1;
+    visible.sort((a, b) => direction * (a.price - b.price));
+  }
   rows.replaceChildren(...visible.map(productRow));
   table.hidden = !visible.length;
   count.textContent = query ? `${visible.length} / ${products.length} sản phẩm` : `${products.length} sản phẩm`;
@@ -83,18 +80,14 @@ function renderProducts() {
 }
 
 async function loadProducts() {
-  addButton.disabled = true;
-  search.disabled = true;
-  sort.disabled = true;
+  for (const control of [addButton, search, sort]) control.disabled = true;
   retryButton.hidden = true;
   table.hidden = true;
   showMessage(listNotice, 'Đang tải sản phẩm…');
   try {
     products = await productApi.list();
     renderProducts();
-    search.disabled = false;
-    sort.disabled = false;
-    addButton.disabled = false;
+    for (const control of [addButton, search, sort]) control.disabled = false;
   } catch (error) {
     count.textContent = '';
     showMessage(listNotice, error.message || 'Không tải được danh sách sản phẩm. Vui lòng thử lại.');
@@ -118,7 +111,7 @@ function openEditor(product) {
 function openDelete(product) {
   deletingProduct = product;
   deleteDescription.textContent = `Bạn muốn xóa “${product.name}” khỏi danh sách?`;
-  showMessage(deleteError, '');
+  showMessage(deleteForm.querySelector('[role="alert"]'), '');
   deleteDialog.showModal();
 }
 
@@ -126,6 +119,27 @@ function setBusy(dialog, busy) {
   dialog.querySelectorAll('button, input, select, textarea').forEach((control) => {
     control.disabled = busy;
   });
+}
+
+async function saveChange(form, change, { pending, success, failure }) {
+  const dialog = form.closest('dialog');
+  const button = form.querySelector('[type="submit"]');
+  const error = form.querySelector('[role="alert"]');
+  const label = button.textContent;
+  setBusy(dialog, true);
+  button.textContent = pending;
+  showMessage(error, '');
+  try {
+    await change();
+    dialog.close();
+    showMessage(notice, success);
+    await loadProducts();
+  } catch {
+    showMessage(error, failure);
+  } finally {
+    setBusy(dialog, false);
+    button.textContent = label;
+  }
 }
 
 for (const dialog of [productDialog, deleteDialog]) {
@@ -151,42 +165,22 @@ productForm.addEventListener('submit', async (event) => {
   }
 
   const productBeingEdited = editingProduct;
-  setBusy(productDialog, true);
-  saveButton.textContent = 'Đang lưu…';
-  showMessage(formError, '');
-  try {
-    if (productBeingEdited) {
-      await productApi.update(productBeingEdited.id, data);
-    } else {
-      await productApi.create(data);
-    }
-    productDialog.close();
-    showMessage(notice, productBeingEdited ? 'Đã cập nhật sản phẩm.' : 'Đã thêm sản phẩm.');
-    await loadProducts();
-  } catch {
-    showMessage(formError, 'Không lưu được sản phẩm. Vui lòng thử lại.');
-  } finally {
-    setBusy(productDialog, false);
-    saveButton.textContent = 'Lưu sản phẩm';
-  }
+  await saveChange(productForm, () => productBeingEdited
+    ? productApi.update(productBeingEdited.id, data)
+    : productApi.create(data), {
+    pending: 'Đang lưu…',
+    success: productBeingEdited ? 'Đã cập nhật sản phẩm.' : 'Đã thêm sản phẩm.',
+    failure: 'Không lưu được sản phẩm. Vui lòng thử lại.',
+  });
 });
 
 deleteForm.addEventListener('submit', async (event) => {
   event.preventDefault();
-  setBusy(deleteDialog, true);
-  deleteButton.textContent = 'Đang xóa…';
-  showMessage(deleteError, '');
-  try {
-    await productApi.remove(deletingProduct.id);
-    deleteDialog.close();
-    showMessage(notice, 'Đã xóa sản phẩm.');
-    await loadProducts();
-  } catch {
-    showMessage(deleteError, 'Không xóa được sản phẩm. Vui lòng thử lại.');
-  } finally {
-    setBusy(deleteDialog, false);
-    deleteButton.textContent = 'Xóa sản phẩm';
-  }
+  await saveChange(deleteForm, () => productApi.remove(deletingProduct.id), {
+    pending: 'Đang xóa…',
+    success: 'Đã xóa sản phẩm.',
+    failure: 'Không xóa được sản phẩm. Vui lòng thử lại.',
+  });
 });
 
 addButton.addEventListener('click', () => openEditor());

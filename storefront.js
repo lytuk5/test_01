@@ -1,7 +1,6 @@
-import { productApi, productImageUrl, Products } from './products.js';
+import { brandNames, currency, productApi, productImageUrl, Products } from './products.js';
 
 const cartKey = 'nova-mobile-cart';
-const currency = new Intl.NumberFormat('vi-VN', { style: 'currency', currency: 'VND' });
 const productList = document.querySelector('#product-list');
 const productTemplate = document.querySelector('#product-template');
 const catalogStatus = document.querySelector('#catalog-status');
@@ -88,7 +87,7 @@ function renderProducts() {
     } else {
       useFallback();
     }
-    card.querySelector('.product-brand').textContent = product.type === 'samsung' ? 'Samsung' : 'iPhone';
+    card.querySelector('.product-brand').textContent = brandNames[product.type];
     card.querySelector('h3').textContent = product.name;
     const description = card.querySelector('.product-description');
     description.textContent = product.desc;
