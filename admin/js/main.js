@@ -12,6 +12,7 @@ let keyword = "";       // từ khóa tìm kiếm
 let sortOrder = "";     // "", "asc", "desc"
 let editingId = null;   // null = đang thêm, có giá trị = đang cập nhật
 let deletingId = null;
+let loadRequest = 0;
 
 // ----- DOM -----
 const $ = (id) => document.getElementById(id);
@@ -23,19 +24,36 @@ const FIELDS = ["name", "price", "type", "screen", "img", "blackCamera", "frontC
 // =====================================================
 function setLoading(isLoading) {
   $("loading").classList.toggle("hidden", !isLoading);
+  $("btnRetry").disabled = isLoading;
 }
 
 async function fetchProducts() {
+  const loadError = $("loadError");
+  if (!hasProductsApi) {
+    loadError.textContent = "Chưa cấu hình URL MockAPI trong js/services/ProductService.js.";
+    loadError.hidden = false;
+    $("btnAdd").disabled = true;
+    return;
+  }
+
+  const request = ++loadRequest;
   setLoading(true);
   try {
     const res = await service.getAll();
+    if (request !== loadRequest) return;
+    if (!Array.isArray(res.data)) throw new Error("Phản hồi sản phẩm phải là một mảng");
     products = res.data;
     render();
+    loadError.hidden = true;
+    $("btnRetry").hidden = true;
   } catch (err) {
+    if (request !== loadRequest) return;
     console.error(err);
-    showToast("Không tải được dữ liệu. Kiểm tra lại API_URL!", "error");
+    loadError.textContent = "Không tải được danh sách mới. Dữ liệu đang hiển thị có thể đã cũ.";
+    loadError.hidden = false;
+    $("btnRetry").hidden = false;
   } finally {
-    setLoading(false);
+    if (request === loadRequest) setLoading(false);
   }
 }
 
@@ -118,6 +136,7 @@ function showErrors(errors) {
 }
 
 function openAddModal() {
+  if ($("btnSubmit").disabled || $("btnConfirmDelete").disabled) return;
   editingId = null;
   $("productForm").reset();
   clearErrors();
@@ -127,6 +146,7 @@ function openAddModal() {
 }
 
 function openEditModal(id) {
+  if ($("btnSubmit").disabled || $("btnConfirmDelete").disabled) return;
   const p = products.find((item) => String(item.id) === String(id));
   if (!p) return;
   editingId = p.id;
@@ -145,6 +165,8 @@ function getFormData() {
 
 async function handleSubmit(e) {
   e.preventDefault();
+  const btn = $("btnSubmit");
+  if (btn.disabled) return;
 
   const data = getFormData();
   const errors = Validator.validate(data);
@@ -166,7 +188,6 @@ async function handleSubmit(e) {
     data.type
   );
 
-  const btn = $("btnSubmit");
   btn.disabled = true;
   try {
     if (editingId === null) {
@@ -176,20 +197,22 @@ async function handleSubmit(e) {
       await service.update(editingId, product);
       showToast("Cập nhật sản phẩm thành công!");
     }
-    closeModal();
     await fetchProducts();
   } catch (err) {
     console.error(err);
     showToast("Có lỗi xảy ra, vui lòng thử lại!", "error");
+    return;
   } finally {
     btn.disabled = false;
   }
+  closeModal();
 }
 
 // =====================================================
 // 3. XÓA
 // =====================================================
 function openConfirmDelete(id) {
+  if ($("btnSubmit").disabled || $("btnConfirmDelete").disabled) return;
   const p = products.find((item) => String(item.id) === String(id));
   if (!p) return;
   deletingId = p.id;
@@ -203,20 +226,21 @@ function closeConfirm() {
 }
 
 async function handleDelete() {
-  if (deletingId === null) return;
   const btn = $("btnConfirmDelete");
+  if (deletingId === null || btn.disabled) return;
   btn.disabled = true;
   try {
     await service.remove(deletingId);
     showToast("Đã xóa sản phẩm!");
-    closeConfirm();
     await fetchProducts();
   } catch (err) {
     console.error(err);
     showToast("Xóa thất bại, vui lòng thử lại!", "error");
+    return;
   } finally {
     btn.disabled = false;
   }
+  closeConfirm();
 }
 
 // =====================================================
@@ -237,6 +261,7 @@ function showToast(message, type = "success") {
 $("btnAdd").addEventListener("click", openAddModal);
 $("productForm").addEventListener("submit", handleSubmit);
 $("btnConfirmDelete").addEventListener("click", handleDelete);
+$("btnRetry").addEventListener("click", fetchProducts);
 
 // Tìm kiếm theo tên (gõ tới đâu lọc tới đó)
 $("searchInput").addEventListener("input", (e) => {
@@ -251,10 +276,16 @@ $("sortSelect").addEventListener("change", (e) => {
 });
 
 // Đóng modal
-document.querySelectorAll("[data-close]").forEach((el) => el.addEventListener("click", closeModal));
-document.querySelectorAll("[data-close-confirm]").forEach((el) => el.addEventListener("click", closeConfirm));
+document.querySelectorAll("[data-close]").forEach((el) => el.addEventListener("click", () => {
+  if (!$("btnSubmit").disabled) closeModal();
+}));
+document.querySelectorAll("[data-close-confirm]").forEach((el) => el.addEventListener("click", () => {
+  if (!$("btnConfirmDelete").disabled) closeConfirm();
+}));
 document.addEventListener("keydown", (e) => {
-  if (e.key === "Escape") { closeModal(); closeConfirm(); }
+  if (e.key !== "Escape") return;
+  if (!$("btnSubmit").disabled) closeModal();
+  if (!$("btnConfirmDelete").disabled) closeConfirm();
 });
 
 // Xóa thông báo lỗi khi người dùng nhập lại
