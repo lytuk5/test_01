@@ -1,4 +1,6 @@
-@import "tailwindcss";
+@import url("tailwindcss");
+
+$table-breakpoint: 41rem;
 
 @theme {
   --color-ink: #141c31;
@@ -17,7 +19,7 @@
 }
 
 @layer components {
-  .store-shell, .admin-width { @apply mx-auto w-[calc(100%-1.5rem)] max-w-6xl sm:w-[calc(100%-2.5rem)]; }
+  .store-shell, .admin-width { @apply mx-auto w-[calc(100%_-_1.5rem)] max-w-6xl sm:w-[calc(100%_-_2.5rem)]; }
   .store-nav, .store-nav nav, .store-toolbar, .cart-summary, .product-actions,
   .admin-header-content, .admin-heading, .admin-toolbar, .admin-dialog-heading {
     @apply flex items-center justify-between gap-3;
@@ -62,7 +64,7 @@
   .product-price { @apply text-lg; }
   .store-footer { @apply border-t border-line py-5 text-muted; }
 
-  .cart-dialog, .admin-dialog { @apply m-auto max-h-[calc(100%-2rem)] w-[calc(100%-2rem)] rounded-2xl border border-line bg-white text-ink backdrop:bg-ink/60; }
+  .cart-dialog, .admin-dialog { @apply m-auto max-h-[calc(100%_-_2rem)] w-[calc(100%_-_2rem)] rounded-2xl border border-line bg-white text-ink backdrop:bg-ink/60; }
   .cart-dialog { @apply max-w-3xl; }
   .cart-table-wrap { @apply my-4 overflow-x-auto; }
   .cart-table { @apply w-full text-left; }
@@ -111,7 +113,7 @@
   .admin-dialog-actions { @apply mt-4 justify-end; }
   .admin-error { @apply mt-3; }
 
-  @media (width < 41rem) {
+  @media (width < $table-breakpoint) {
     .admin-table, .admin-table :is(th, td) { @apply block; }
     .admin-table thead { @apply sr-only; }
     .admin-table tbody tr { @apply grid grid-cols-2 gap-2 border-t border-line p-4; }

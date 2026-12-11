@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Quản lý sản phẩm | Nova Mobile</title>
     <link rel="icon" href="/favicon.ico">
-    <link rel="stylesheet" href="/styles.css">
+    <link rel="stylesheet" href="/styles.scss">
   </head>
   <body class="admin-page">
     <header class="admin-header">
@@ -29,6 +29,14 @@
           <label class="admin-search">
             <span>Tìm theo tên</span>
             <input id="search-product" type="search" placeholder="Nhập tên sản phẩm">
+          </label>
+          <label class="admin-search">
+            <span>Sắp xếp theo giá</span>
+            <select id="sort-price">
+              <option value="">Mặc định</option>
+              <option value="asc">Từ thấp đến cao</option>
+              <option value="desc">Từ cao đến thấp</option>
+            </select>
           </label>
         </div>
         <p id="list-notice" class="admin-list-notice" role="status"></p>

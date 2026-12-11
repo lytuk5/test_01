@@ -1,8 +1,11 @@
+import axios from 'axios';
 import { Products, isValidProduct, parseProductImage, productPayload } from './api/product-model.js';
+import './products-config.js';
 
 export { Products };
 
-const endpoint = (import.meta.env?.VITE_PRODUCTS_API_URL?.trim() || '/api/products')
+const endpoint = (import.meta.env?.VITE_PRODUCTS_API_URL?.trim() || globalThis.PRODUCTS_API_URL ||
+  (import.meta.env?.DEV ? '/api/products' : ''))
   .replace(/\/+$/, '');
 
 export function productImageUrl(value) {
@@ -13,31 +16,25 @@ export function productImageUrl(value) {
   return new URL(value.slice(1), base).href;
 }
 async function request(method, id, data) {
+  if (!endpoint) throw new Error('Chưa cấu hình URL MockAPI sản phẩm.');
   const url = id === undefined ? endpoint : endpoint + '/' + encodeURIComponent(id);
-  const options = {
-    method,
-    headers: { Accept: 'application/json' },
-    signal: AbortSignal.timeout(10000),
-  };
-  if (data !== undefined) {
-    options.headers['Content-Type'] = 'application/json';
-    options.body = JSON.stringify(productPayload(data));
-  }
 
-  let response;
   try {
-    response = await fetch(url, options);
+    const response = await axios({
+      method,
+      url,
+      data: data === undefined ? undefined : productPayload(data),
+      timeout: 10000,
+      headers: { Accept: 'application/json' },
+    });
+    return response.data;
   } catch (error) {
-    throw new Error('Không thể kết nối với API sản phẩm.', { cause: error });
+    const response = error.response;
+    const message = typeof response?.data?.message === 'string' ? response.data.message : null;
+    throw new Error(message ?? (response
+      ? 'API sản phẩm trả về lỗi ' + response.status + '.'
+      : 'Không thể kết nối với API sản phẩm.'), { cause: error });
   }
-
-  if (!response.ok) {
-    const body = await response.json().catch(() => null);
-    const message = typeof body?.message === 'string' ? body.message : null;
-    throw new Error(message ?? 'API sản phẩm trả về lỗi ' + response.status + '.');
-  }
-
-  if (method === 'GET' && response.status !== 204) return response.json();
 }
 
 export const productApi = {

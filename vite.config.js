@@ -1,11 +1,12 @@
 import { fileURLToPath } from 'node:url';
 import { defineConfig } from 'vite';
-import tailwindcss from '@tailwindcss/vite';
+import tailwindcss from '@tailwindcss/postcss';
 import localProducts from './api/local-products.js';
 
 export default defineConfig({
   base: './',
-  plugins: [tailwindcss(), localProducts()],
+  plugins: [localProducts()],
+  css: { postcss: { plugins: [tailwindcss()] } },
   build: {
     rollupOptions: {
       input: {

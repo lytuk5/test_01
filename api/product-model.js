@@ -6,8 +6,8 @@ export class Products {
     this.screen = String(data.screen ?? '').trim();
     this.backCamera = String(data.backCamera ?? data.blackCamera ?? '').trim();
     this.frontCamera = String(data.frontCamera ?? '').trim();
-    this.img = String(data.img ?? '').trim();
-    this.desc = String(data.desc ?? '').trim();
+    this.img = String(data.img ?? data.image ?? '').trim();
+    this.desc = String(data.desc ?? data.description ?? '').trim();
     this.type = String(data.type ?? '').trim().toLowerCase();
   }
 }

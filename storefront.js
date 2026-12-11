@@ -140,8 +140,8 @@ async function loadProducts() {
     }
     filter.disabled = false;
     renderProducts();
-  } catch {
-    catalogStatus.textContent = 'Không tải được danh sách sản phẩm.';
+  } catch (error) {
+    catalogStatus.textContent = error.message || 'Không tải được danh sách sản phẩm.';
     retryProducts.hidden = false;
   }
 }

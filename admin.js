@@ -5,6 +5,7 @@ const notice = document.querySelector('#admin-notice');
 const listNotice = document.querySelector('#list-notice');
 const retryButton = document.querySelector('#retry-products');
 const search = document.querySelector('#search-product');
+const sort = document.querySelector('#sort-price');
 const count = document.querySelector('#product-count');
 const table = document.querySelector('#product-table');
 const rows = document.querySelector('#product-rows');
@@ -73,6 +74,8 @@ function productRow(product) {
 function renderProducts() {
   const query = search.value.trim().toLocaleLowerCase('vi');
   const visible = products.filter(({ name }) => name.toLocaleLowerCase('vi').includes(query));
+  if (sort.value === 'asc') visible.sort((a, b) => a.price - b.price);
+  if (sort.value === 'desc') visible.sort((a, b) => b.price - a.price);
   rows.replaceChildren(...visible.map(productRow));
   table.hidden = !visible.length;
   count.textContent = query ? `${visible.length} / ${products.length} sản phẩm` : `${products.length} sản phẩm`;
@@ -82,6 +85,7 @@ function renderProducts() {
 async function loadProducts() {
   addButton.disabled = true;
   search.disabled = true;
+  sort.disabled = true;
   retryButton.hidden = true;
   table.hidden = true;
   showMessage(listNotice, 'Đang tải sản phẩm…');
@@ -89,10 +93,11 @@ async function loadProducts() {
     products = await productApi.list();
     renderProducts();
     search.disabled = false;
+    sort.disabled = false;
     addButton.disabled = false;
-  } catch {
+  } catch (error) {
     count.textContent = '';
-    showMessage(listNotice, 'Không tải được danh sách sản phẩm. Vui lòng thử lại.');
+    showMessage(listNotice, error.message || 'Không tải được danh sách sản phẩm. Vui lòng thử lại.');
     retryButton.hidden = false;
   }
 }
@@ -187,4 +192,5 @@ deleteForm.addEventListener('submit', async (event) => {
 addButton.addEventListener('click', () => openEditor());
 retryButton.addEventListener('click', loadProducts);
 search.addEventListener('input', renderProducts);
+sort.addEventListener('change', renderProducts);
 loadProducts();
