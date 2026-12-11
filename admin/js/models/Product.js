@@ -9,6 +9,7 @@ class Product {
     this.price = price;
     this.screen = screen;
     this.blackCamera = blackCamera;
+    this.backCamera = blackCamera;
     this.frontCamera = frontCamera;
     this.img = img;
     this.desc = desc;

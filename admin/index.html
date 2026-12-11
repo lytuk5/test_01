@@ -78,8 +78,8 @@
           </div>
 
           <div class="form-group">
-            <label for="price">Giá ($)</label>
-            <input id="price" class="input" type="text" inputmode="decimal" placeholder="VD: 1000" />
+            <label for="price">Giá (₫)</label>
+            <input id="price" class="input" type="text" inputmode="numeric" placeholder="VD: 25990000" />
             <small class="error" id="err-price"></small>
           </div>
 
@@ -149,6 +149,7 @@
 
   <script src="https://cdn.jsdelivr.net/npm/axios@1.7.9/dist/axios.min.js"></script>
   <script src="./js/models/Product.js"></script>
+  <script src="./products-config.js"></script>
   <script src="./js/services/ProductService.js"></script>
   <script src="./js/utils/Validator.js"></script>
   <script src="./js/utils/helpers.js"></script>

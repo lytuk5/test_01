@@ -30,12 +30,12 @@ class Validator {
     // Giá
     if (this.isEmpty(data.price)) {
       errors.price = "Vui lòng nhập giá";
-    } else if (!/^\d+(\.\d+)?$/.test(String(data.price).trim())) {
-      errors.price = "Giá phải là số hợp lệ (không âm, không chứa chữ)";
+    } else if (!/^\d+$/.test(data.price)) {
+      errors.price = "Giá VND phải là số nguyên";
     } else if (Number(data.price) <= 0) {
       errors.price = "Giá phải lớn hơn 0";
-    } else if (Number(data.price) > 1000000) {
-      errors.price = "Giá không được vượt quá 1.000.000";
+    } else if (Number(data.price) > 999999999999) {
+      errors.price = "Giá không được vượt quá 999.999.999.999 ₫";
     }
 
     // Màn hình

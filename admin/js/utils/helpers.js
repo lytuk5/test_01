@@ -19,6 +19,8 @@ function normalizeText(str) {
     .trim();
 }
 
+const currency = new Intl.NumberFormat("vi-VN", { style: "currency", currency: "VND" });
+
 function formatPrice(value) {
-  return "$" + Number(value).toLocaleString("en-US");
+  return currency.format(value);
 }

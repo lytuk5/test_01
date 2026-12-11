@@ -29,8 +29,8 @@ function setLoading(isLoading) {
 
 async function fetchProducts() {
   const loadError = $("loadError");
-  if (!hasProductsApi) {
-    loadError.textContent = "Chưa cấu hình URL MockAPI trong js/services/ProductService.js.";
+  if (!API_URL) {
+    loadError.textContent = "Chưa cấu hình URL MockAPI trong products-config.js.";
     loadError.hidden = false;
     $("btnAdd").disabled = true;
     return;
@@ -42,7 +42,13 @@ async function fetchProducts() {
     const res = await service.getAll();
     if (request !== loadRequest) return;
     if (!Array.isArray(res.data)) throw new Error("Phản hồi sản phẩm phải là một mảng");
-    products = res.data;
+    products = res.data.map((product) => ({
+      ...product,
+      blackCamera: product.backCamera ?? product.blackCamera,
+      img: product.img ?? product.image,
+      desc: product.desc ?? product.description,
+      type: String(product.type ?? "").trim().toLowerCase(),
+    }));
     render();
     loadError.hidden = true;
     $("btnRetry").hidden = true;
